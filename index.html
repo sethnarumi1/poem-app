@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Poem Generator</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    color: #000;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* Typography */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subheading {
+    text-align: center;
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+/* Form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+select, textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    padding: 14px;
+    border: none;
+    background: #000;
+    color: #fff;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #333;
+}
+
+/* Output Section */
+.output {
+    margin-top: 50px;
+    padding: 25px;
+    border-top: 1px solid #ddd;
+    white-space: pre-line;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Say what you feel — perfectly.</h1>
+    <p class="subheading">
+        Custom poems for life’s most meaningful moments, in any language.
+    </p>
+
+    <form id="poemForm">
+        <select id="occasion">
+            <option>Love</option>
+            <option>Apology</option>
+            <option>Birthday</option>
+            <option>Other</option>
+        </select>
+
+        <select id="language">
+            <option>English</option>
+            <option>Spanish</option>
+            <option>French</option>
+            <option>Hindi</option>
+            <option>Other</option>
+        </select>
+
+        <select id="tone">
+            <option>Simple</option>
+            <option>Deep</option>
+            <option>Poetic</option>
+        </select>
+
+        <textarea id="story" placeholder="Tell us your story"></textarea>
+
+        <button type="submit">Create My Poem</button>
+    </form>
+
+    <div class="output" id="output"></div>
+
+</div>
+
+<script>
+document.getElementById('poemForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const occasion = document.getElementById('occasion').value;
+    const language = document.getElementById('language').value;
+    const tone = document.getElementById('tone').value;
+    const story = document.getElementById('story').value;
+
+    let poem = "";
+
+    // Simple mock poem generator (replace with API later)
+    poem = `
+(${tone} ${occasion} poem in ${language})
+
+You told me:
+"${story}"
+
+And so, I turn it into something gentle—
+
+In the quiet space between words,
+your feeling lives,
+unspoken,
+yet understood.
+
+Every heartbeat echoes
+what you couldn't say,
+until now.
+    `;
+
+    document.getElementById('output').innerText = poem;
+});
+</script>
+
+</body>
+</html>
